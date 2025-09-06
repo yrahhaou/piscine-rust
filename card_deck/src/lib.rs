@@ -1,6 +1,6 @@
-use rand::Rng;
+use rand::prelude::*;
 
-#[derive(PartialEq,Debug)]
+#[derive(Debug,Clone,Copy,PartialEq,Eq)]
 pub enum Suit {
     Heart,
     Diamond,
@@ -8,7 +8,7 @@ pub enum Suit {
     Club
 }
 
-#[derive(PartialEq,Debug)]
+#[derive(Debug,Clone,Copy,PartialEq,Eq)]
 pub enum Rank {
     Ace,
     King,
@@ -19,8 +19,7 @@ pub enum Rank {
 
 impl Suit {
     pub fn random() -> Suit {
-        let mut rng = rand::rng();
-        let n: u8 = rng.random_range(1..=4);
+        let n = rand::thread_rng().gen_range(1..=4);
         Suit::translate(n)
     }
 
@@ -30,16 +29,15 @@ impl Suit {
             2 => Suit::Diamond,
             3 => Suit::Spade,
             4 => Suit::Club,
-            _ => panic!("invalid suit!")
+            _=> panic!("invalid Suit")
         }
     }
 }
 
 impl Rank {
     pub fn random() -> Rank {
-        let mut rng = rand::rng();
-        let n: u8 = rng.random_range(1..=13);
-        Rank::translate(n)
+        let n = rand::thread_rng().gen_range(1..=13);
+        Rank::translate(n)   
     }
 
     pub fn translate(value: u8) -> Rank {
@@ -49,12 +47,12 @@ impl Rank {
             11 => Rank::Jack,
             12 => Rank::Queen,
             13 => Rank::King,
-            _ => panic!("invalid rank!")
+            _ => panic!("invalid rank")
         }
     }
 }
 
-#[derive(Debug,PartialEq)]
+#[derive(Debug,Clone,Copy,PartialEq,Eq)]
 pub struct Card {
     pub suit: Suit,
     pub rank: Rank,
