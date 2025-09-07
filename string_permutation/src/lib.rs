@@ -1,20 +1,14 @@
-use std::collections::HashMap;
-
 pub fn is_permutation(s1: &str, s2: &str) -> bool {
     if s1.len() != s2.len() {
         return false;
     }
-
-    let mut count1 = HashMap::new();
-    let mut count2 = HashMap::new();
-
-    for c in s1.chars() {
-        *count1.entry(c).or_insert(0) += 1;
+    let mut hash1: HashMap<char, bool> = HashMap::new()
+    for c in &s1.chars() {
+        hash1.insert(c, true);
     }
-
-    for c in s2.chars() {
-        *count2.entry(c).or_insert(0) += 1;
+    for c in &s2.chars() {
+        if !hash1.get(c) {
+            return false;
+        }
     }
-
-    count1 == count2
 }
