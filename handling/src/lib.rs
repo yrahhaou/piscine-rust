@@ -8,6 +8,6 @@ pub fn open_or_create<P: AsRef<Path>>(path: &P, content: &str) {
         .append(true)
         .open(&path).unwrap();
     
-    let _ = writeln!(file,"{}",content);
+    let _ = write!(file,"{}",content);
 }
 
