@@ -1,7 +1,6 @@
-mod lalgebra_scalar;
-pub use lalgebra_scalar::*;
-#[derive(Eq, PartialEq, Debug)]
+use lalgebra_scalar::*;
 
+#[derive(Eq, PartialEq, Debug)]
 pub struct Matrix<T>(pub Vec<Vec<T>>);
 
 impl <T: Scalar> Matrix<T> {
