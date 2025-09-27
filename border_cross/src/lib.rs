@@ -15,13 +15,13 @@ pub struct Truck<'a> {
 	pub load_tons: u32,
 }
 
-pub trait Vehicle<'a> {
-	fn model(&self) -> &'a str;
+pub trait Vehicle {
+	fn model(&self) -> &str;
 	fn year(&self) -> u32;
 }
 
-impl<'a> Vehicle<'a> for Truck<'a> {
-	fn model(&self) -> &'a str {
+impl<'a> Vehicle for Truck<'a> {
+	fn model(&self) -> &str {
 		self.model
 	}
 	fn year(&self) -> u32 {
@@ -29,8 +29,8 @@ impl<'a> Vehicle<'a> for Truck<'a> {
 	}
 }
 
-impl<'a> Vehicle<'a> for Car<'a> {
-	fn model(&self) -> &'a str {
+impl<'a> Vehicle for Car<'a> {
+	fn model(&self) -> &str {
 		self.model
 	}
 	fn year(&self) -> u32 {
@@ -38,10 +38,10 @@ impl<'a> Vehicle<'a> for Car<'a> {
 	}
 }
 
-pub fn all_models<'a>(list: Vec<&'a dyn Vehicle<'a>>) -> Vec<&'a str> {
-	let mut res: Vec<&str> = Vec::new();
-	for i in list {
-		res.push(i.model());
-	}
-	res
+pub fn all_models<'a>(list: &'a [Box<dyn Vehicle + 'a>]) -> Vec<&'a str> {
+	list.iter().map(|v| v.model()).collect()
+}
+
+pub fn all_years<'a>(list: &'a [Box<dyn Vehicle + 'a>]) -> Vec<u32> {
+	list.iter().map(|v| v.year()).collect()
 }
